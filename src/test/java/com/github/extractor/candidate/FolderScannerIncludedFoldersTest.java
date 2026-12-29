@@ -55,6 +55,17 @@ class FolderScannerIncludedFoldersTest {
         assertSingleSource("Movie/movie.mkv", new File(folders.getOutputFolder(), "Movie"));
     }
 
+    @Test
+    void multisubsReleaseArchiveKeepsItsOwnTargetFolder() throws Exception {
+        assertSingleSource("Movie.MULTISUBS.1080p/movie.rar",
+                new File(folders.getOutputFolder(), "Movie.MULTISUBS.1080p"));
+    }
+
+    @Test
+    void uppercaseIncludedSubtitlesStayWithTheirRelease() throws Exception {
+        assertSingleSource("Movie/Subs/movie.srt", new File(folders.getOutputFolder(), "Movie"));
+    }
+
     private void assertSingleSource(String relativeSource, File expectedTarget) throws Exception {
         Path source = folders.getInputFolder().toPath().resolve(relativeSource);
         Files.createDirectories(source.getParent());
@@ -72,7 +83,12 @@ class FolderScannerIncludedFoldersTest {
 
         List<Candidate> candidates = scanner.getCandidates();
         assertEquals(1, candidates.size(), "Each source should belong to only one candidate");
-        assertEquals(List.of(source.toFile()), candidates.get(0).filesToCopy);
+        if (relativeSource.endsWith(".rar")) {
+            assertEquals(List.of(source.toFile()), candidates.get(0).filesToUnrar);
+            assertEquals(List.of(), candidates.get(0).filesToCopy);
+        } else {
+            assertEquals(List.of(source.toFile()), candidates.get(0).filesToCopy);
+        }
         assertEquals(expectedTarget.toPath().normalize(), candidates.get(0).targetDir.toPath().normalize());
     }
 }

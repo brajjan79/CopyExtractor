@@ -6,7 +6,7 @@ public enum CliKeys {
     TARGET_FOLDER ("t", "target-folder", true, "path", "Folder to extract to."),
     IGNORE ("i", "ignore", true, "list", "Files and or folders to ignore Example: 'sample, proof'."),
     FILE_TYPES ("ft", "file-types", true, "list", "File types to copy. Example: 'jpg, bmp'"),
-    INCLUDE_FOLDERS ("if", "include-folders", true, "list", "Folder name fragments to read with their parent, not as separate releases. Example: 'subs,thumbs'."),
+    INCLUDE_FOLDERS ("if", "include-folders", true, "list", "Exact folder names, case-insensitive, to read with their parent. Example: 'subs,thumbs'."),
     GROUP_BY_REGEX ("rx", "group-by-regex", true, "regex", "Regex to group files or folders."),
     RECURSIVE ("R", "recursive", "Extract recursively."),
     KEEP_FOLDER ("kf", "keep-folder", "Source folder will be kept."),

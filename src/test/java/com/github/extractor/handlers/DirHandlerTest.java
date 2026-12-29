@@ -44,6 +44,7 @@ public class DirHandlerTest {
         final File mockedDir = mock(File.class);
         when(mockedDir.isDirectory()).thenReturn(true);
         when(mockedDir.getName()).thenReturn("included_name");
+        when(config.getIncludeFolders()).thenReturn(List.of("included_name"));
         final boolean result = dirHandler.directoryIncluded(mockedDir);
         assertTrue("Expected directory " + mockedDir.getName() + " to be included.", result);
     }
@@ -55,6 +56,19 @@ public class DirHandlerTest {
         when(mockedDir.getName()).thenReturn("excluded_name");
         final boolean result = dirHandler.directoryIncluded(mockedDir);
         assertFalse("Expected directory " + mockedDir.getName() + " to be excluded.", result);
+    }
+
+    @Test
+    void includedFolderNamesMustMatchExactlyIgnoringCase() {
+        final File directory = mock(File.class);
+        when(directory.isDirectory()).thenReturn(true);
+        when(config.getIncludeFolders()).thenReturn(List.of("subs"));
+
+        when(directory.getName()).thenReturn("Subs");
+        assertTrue(dirHandler.directoryIncluded(directory));
+
+        when(directory.getName()).thenReturn("Movie.MULTISUBS.1080p");
+        assertFalse(dirHandler.directoryIncluded(directory));
     }
 
     @Test
