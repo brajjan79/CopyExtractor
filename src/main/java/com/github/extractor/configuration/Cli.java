@@ -23,7 +23,7 @@ public class Cli {
     protected static final boolean VALUE_REQUIRED = true;
     protected static final boolean VALUE_NOT_REQUIRED = false;
 
-    private static final String JAR_FILE_NAME = "FileRenamer.jar";
+    private static final String JAR_FILE_NAME = "CopyExtractor-<version>.jar";
 
     /**
      *
@@ -109,10 +109,15 @@ public class Cli {
                 .setComparator((first, second) -> 0)
                 .setShowSince(false)
                 .get();
-        final String usageExample = String.format("java --jar %s %s [options value]", JAR_FILE_NAME,
-                "");
+        final String usageExample = String.format("java -jar %s [options]", JAR_FILE_NAME);
+        final String footer = "Use --config-file-path <path> OR --source-folder <path> --target-folder <path>.\n"
+                + "Flags such as --recursive take no value; omit them for false.\n"
+                + "With a configuration file, only --dry-run and --archive-extractor override its settings.\n"
+                + "JSON keys use camelCase: fileTypes, ignore, includeFolders, groupByRegex, keepFolder, "
+                + "createFolder, keepFolderStructure, recursive, dryRun, archiveExtractor.\n"
+                + "JSON folder pairs: folders: [{\"inputFolder\": \"...\", \"outputFolder\": \"...\"}].";
         try {
-            formatter.printHelp(usageExample, "\nOptions:\n", options, null, false);
+            formatter.printHelp(usageExample, "\nOptions:\n", options, footer, false);
         } catch (final IOException e) {
             throw new InputException("Unable to print help text.");
         }

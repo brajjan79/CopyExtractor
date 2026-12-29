@@ -68,7 +68,7 @@ public class ConfigFactoryTest {
         assertFalse(config.isKeepFolder());
         assertFalse(config.isKeepFolderStructure());
         assertFalse(config.isRecursive());
-        assertEquals("auto", config.getArchiveExtractor());
+        assertEquals("junrar", config.getArchiveExtractor());
     }
 
     @Test
@@ -90,6 +90,7 @@ public class ConfigFactoryTest {
             assertTrue(config.isKeepFolder());
             assertTrue(config.isKeepFolderStructure());
             assertTrue(config.isRecursive());
+            assertEquals("junrar", config.getArchiveExtractor());
         }
     }
 

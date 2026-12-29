@@ -34,12 +34,17 @@ class ArchiveExtractorSelectorTest {
     }
 
     @Test
-    void shouldUseAutoForBlankConfiguration() {
+    void shouldUseJunrarByDefaultEvenWhenExternalExtractorsAreAvailable() {
         final ArchiveExtractorDiscovery discovery = mock(ArchiveExtractorDiscovery.class);
+        final ArchiveExtractor unrar = extractor("UnRAR");
+        final ArchiveExtractor sevenZip = extractor("7-Zip");
         final ArchiveExtractor junrar = extractor("Junrar");
-        when(discovery.availableExtractors()).thenReturn(List.of(junrar));
+        when(discovery.availableExtractors()).thenReturn(List.of(unrar, sevenZip, junrar));
 
-        assertSame(junrar, new ArchiveExtractorSelector(discovery).select(null));
+        final ArchiveExtractorSelector selector = new ArchiveExtractorSelector(discovery);
+        assertSame(junrar, selector.select(null));
+        assertSame(junrar, selector.select(""));
+        assertSame(junrar, selector.select("   "));
     }
 
     @Test

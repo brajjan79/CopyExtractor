@@ -50,7 +50,9 @@ public class FolderScanner {
         // configFolder.getInputFolder(), configFolder.getOutputFolder()
         final File[] directories = inputDir.listFiles();
         for (final File dir : directories) {
-            if (dirHandler.isValidSubfolder(dir, outputDir)) {
+            // CandidateFactory already reads included folders into their parent's candidate.
+            // Scanning them separately would copy the same files to a second target.
+            if (dirHandler.isValidSubfolder(dir, outputDir) && !dirHandler.directoryIncluded(dir)) {
                 scanFolderForPossibleCandidates(dir, outputDir);
             }
         }

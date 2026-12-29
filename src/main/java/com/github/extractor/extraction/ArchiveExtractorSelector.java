@@ -35,7 +35,7 @@ public class ArchiveExtractorSelector {
 
     private String normalize(final String value) {
         if (value == null || value.isBlank()) {
-            return "auto";
+            return "junrar";
         }
         final String normalized = value.trim().toLowerCase(Locale.ROOT).replace("-", "");
         return switch (normalized) {
