@@ -48,8 +48,8 @@ public class DirHandler {
             return false;
         }
 
-        final String dirName = dir.getName().toLowerCase();
-        return config.getIncludeFolders().stream().anyMatch(include -> dirName.contains(include));
+        final String dirName = dir.getName();
+        return config.getIncludeFolders().stream().anyMatch(include -> dirName.equalsIgnoreCase(include));
     }
 
     public boolean isValidSubfolder(File dir, File outputDir) {

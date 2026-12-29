@@ -88,7 +88,7 @@ Options:
  -t,--target-folder <path>      Folder to extract to.
  -i,--ignore <list>             Files and or folders to ignore Example: 'sample, proof'.
  -ft,--file-types <list>        File types to copy. Example: 'jpg, bmp'
- -if,--include-folders <list>   Folder name fragments to read with their parent, not as separate releases.
+ -if,--include-folders <list>   Exact folder names, case-insensitive, to read with their parent.
  -rx,--group-by-regex <regex>   Regex to group files or folders.
  -R,--recursive                 Extract recursively.
  -kf,--keep-folder              Source folder will be kept.
@@ -121,7 +121,7 @@ The JSON `folders` array provides the input/output pairs instead of CLI source/t
 
 -   **ignore** List of Strings, Example: `["sample"]`. Folders or files that will be ignored.
 
--   **includeFolders** List of Strings, Example: `["info", "description"]`. Folders that will be included and is not considered a normal folder to copy or extract from.
+-   **includeFolders** List of Strings, Example: `["sub", "subs"]`. Exact folder names, matched without regard to case, whose contents are processed with their parent instead of as separate releases. `subs` matches `Subs`, but does not match `Movie.MULTISUBS.1080p`.
 
 -   **folders** List of Objects, Example `[{"inputFolder":"C:/input", "outputFolder":"C:/output"}]`. List of objects containing keys inputFolder and outputFolder.
 
