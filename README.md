@@ -6,6 +6,9 @@
 CopyExtractor scans a given folder for files to unrar or copy depending on the
 given configuration.
 
+Junrar is the default archive extractor. Explicitly selecting `auto` tries UnRAR,
+then 7-Zip, then Junrar.
+
 Existing extracted files are preserved and are not overwritten. On Linux,
 automatic UnRAR detection requires the official RARLAB UnRAR; the legacy
 `unrar-free` 0.0.2 implementation is not considered compatible.
@@ -51,7 +54,9 @@ version on main branch.
 
 ## JAVA compatabilities
 
-Supported JAVA versions: 8 (probably), 17 (tested) 
+Requires JDK 17 or newer and Maven 3.9 or newer to build.
+The generated application targets Java 17.
+CI builds and tests with Java 17 and the latest stable Temurin release.
 
 ## Usage
 
@@ -75,7 +80,7 @@ java -jar \<some path\> CopyExtractor-\<version\>.jar -f path/to/config_file.jso
 ### CLI
 
 ```java
-usage: java --jar CopyExtractor.jar  [options value]
+usage: java -jar CopyExtractor-<version>.jar [options]
 
 Options:
  -f,--config-file-path <path>   Local path to configuration file.
@@ -83,17 +88,17 @@ Options:
  -t,--target-folder <path>      Folder to extract to.
  -i,--ignore <list>             Files and or folders to ignore Example: 'sample, proof'.
  -ft,--file-types <list>        File types to copy. Example: 'jpg, bmp'
- -if,--include-folders <list>   Folders to include. Example: 'thumbs'
- -rx,--group-by-regex <str>     Regex to group files or folders.
+ -if,--include-folders <list>   Folder name fragments to read with their parent, not as separate releases.
+ -rx,--group-by-regex <regex>   Regex to group files or folders.
  -R,--recursive                 Extract recursively.
  -kf,--keep-folder              Source folder will be kept.
- -cf,--create-folder            Create a folder if none exist for a file (only applicable for files
-                                in root dir).
+ -cf,--create-folder            Group root-level copied files; with --keep-folder, use the filename
+                                without extension as folder name.
  -le,--list-extractors          List available archive extractors.
  -kfs,--keep-folder-structure   Target dirs will keep the same folder structure as source.
  -d,--dry-run                   This means that no files are impacted or changed.
  -ae,--archive-extractor <auto|unrar|7z|junrar>
-                                Archive extractor to use. Defaults to auto.
+                                Archive extractor to use. Defaults to junrar.
  -v,--version                   Print CopyExtractor version.
  -h,--help                      Prints this Help Text
 ```
@@ -102,6 +107,13 @@ Options:
 
 Maybe the easiest way to use the CopyExtractor is to provide a configuration file.
 The configuration file is written in JSON format.
+
+Use `--config-file-path <path>` or both `--source-folder <path>` and `--target-folder <path>`.
+CLI flags such as `--recursive` take no value: include the flag for true, omit it for false.
+With a configuration file, only `--dry-run` and `--archive-extractor` override its settings;
+other CLI configuration options are ignored.
+JSON uses camelCase names, for example `keepFolder` corresponds to `--keep-folder`.
+The JSON `folders` array provides the input/output pairs instead of CLI source/target options.
 
 **Key description:**
 
@@ -125,7 +137,7 @@ The configuration file is written in JSON format.
 
 -   **dryRun** boolean, Example: `true`. If **true** will only log action but none will be taken.
 
--   **archiveExtractor** String, one of `auto`, `unrar`, `7z` or `junrar`. Defaults to `auto`.
+-   **archiveExtractor** String, one of `auto`, `unrar`, `7z` or `junrar`. Defaults to `junrar`. Explicit `auto` tries UnRAR, then 7-Zip, then Junrar.
 
 ```JSON
 # Note: Only folders are mandatory.
@@ -156,6 +168,6 @@ The configuration file is written in JSON format.
     "keepFolderStructure": false,
     "recursive": true,
     "dryRun": false,
-    "archiveExtractor": "auto"
+    "archiveExtractor": "junrar"
 }
 ```

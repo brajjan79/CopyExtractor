@@ -24,7 +24,7 @@ public class Configuration {
     private final boolean keepFolderStructure;
     private final boolean recursive;
     private boolean dryRun = false;
-    private String archiveExtractor = "auto";
+    private String archiveExtractor = "junrar";
 
 
     /**
@@ -114,7 +114,7 @@ public class Configuration {
     }
 
     public String getArchiveExtractor() {
-        return archiveExtractor == null || archiveExtractor.isBlank() ? "auto" : archiveExtractor;
+        return archiveExtractor == null || archiveExtractor.isBlank() ? "junrar" : archiveExtractor;
     }
 
     public void setArchiveExtractor(final String archiveExtractor) {
